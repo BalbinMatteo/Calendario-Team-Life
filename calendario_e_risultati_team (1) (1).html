@@ -1,0 +1,124 @@
+<!-- FILE 1: index.html (Calendario) -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendario Team</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    table { margin: auto; border-collapse: collapse; }
+    td, th { border: 1px solid black; padding: 6px; }
+    select, input { width: 100px; margin-top: 3px; }
+    .cell-box { display: flex; flex-direction: column; align-items: center; }
+    .btn { margin-top: 20px; padding: 10px 20px; background-color: red; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h1>Calendario Appuntamenti</h1>
+
+<label>Data: </label>
+<input type="date">
+
+<table>
+  <tr>
+    <th>Orario</th>
+    <th>Matteo</th>
+    <th>Chiara</th>
+    <th>Claudio</th>
+    <th>Santiago</th>
+    <th>Diego</th>
+  </tr>
+
+  <script>
+    const opzioni = `
+      <option value="">--</option>
+      <option value="vendita">VENDITA</option>
+      <option value="team">TEAM</option>
+      <option value="pass">PASS. PAROLA</option>
+    `;
+
+    for (let i = 10; i <= 20; i++) {
+      document.write(`
+        <tr>
+          <td>${i}:00</td>
+          ${[1,2,3,4,5].map(() => `
+            <td>
+              <div class="cell-box">
+                <select>${opzioni}</select>
+                <input type="text" placeholder="Note (via, luogo...)">
+              </div>
+            </td>
+          `).join('')}
+        </tr>
+      `);
+    }
+  </script>
+</table>
+
+<br>
+<a href="risultati.html">
+  <button class="btn">Risultati</button>
+</a>
+
+</body>
+</html>
+
+
+<!-- FILE 2: risultati.html -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Risultati Team</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    table { margin: auto; border-collapse: collapse; }
+    td, th { border: 1px solid black; padding: 10px; }
+    input { width: 60px; }
+  </style>
+</head>
+<body>
+
+<h1>Risultati Mensili</h1>
+
+<table>
+  <tr>
+    <th>Nome</th>
+    <th>Colloqui</th>
+    <th>Vendite</th>
+  </tr>
+  <tr>
+    <td>Matteo</td>
+    <td><input type="number"></td>
+    <td><input type="number"></td>
+  </tr>
+  <tr>
+    <td>Chiara</td>
+    <td><input type="number"></td>
+    <td><input type="number"></td>
+  </tr>
+  <tr>
+    <td>Claudio</td>
+    <td><input type="number"></td>
+    <td><input type="number"></td>
+  </tr>
+  <tr>
+    <td>Santiago</td>
+    <td><input type="number"></td>
+    <td><input type="number"></td>
+  </tr>
+  <tr>
+    <td>Diego</td>
+    <td><input type="number"></td>
+    <td><input type="number"></td>
+  </tr>
+</table>
+
+<br>
+<a href="index.html">
+  <button>← Torna al Calendario</button>
+</a>
+
+</body>
+</html>
